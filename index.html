@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bizning Do'stligimiz 💙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#dff5ff,#b8ddf5,#eefaff);
+    color:#31566f;
+    overflow:hidden;
+}
+
+/* SAHIFA */
+
+.page{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+}
+
+.box{
+    width:92%;
+    max-width:900px;
+    max-height:92vh;
+
+    overflow:auto;
+
+    background:rgba(255,255,255,.96);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(30,90,130,.25);
+}
+
+h1{
+    color:#245b86;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#286b9d;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+    margin:8px;
+}
+
+/* EMOJI */
+
+.emoji{
+    font-size:80px;
+    margin-bottom:10px;
+}
+
+/* TUGMA */
+
+button{
+    border:none;
+
+    background:#347fba;
+    color:white;
+
+    padding:14px 28px;
+
+    margin:10px;
+
+    border-radius:30px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    background:#236795;
+    transform:translateY(-3px);
+}
+
+/* MUSIQA */
+
+.music{
+    position:fixed;
+
+    top:20px;
+    left:20px;
+
+    z-index:100;
+
+    background:white;
+
+    padding:7px;
+
+    border-radius:30px;
+
+    box-shadow:0 5px 25px #0002;
+}
+
+.music button{
+    margin:0;
+    padding:10px 18px;
+}
+
+/* ASOSIY RASM */
+
+.main-photo{
+    display:block;
+
+    width:100%;
+    max-width:550px;
+
+    height:450px;
+
+    object-fit:cover;
+
+    margin:20px auto;
+
+    border-radius:25px;
+
+    border:7px solid white;
+
+    box-shadow:
+        0 15px 40px rgba(30,80,120,.25);
+}
+
+/* GALEREYA */
+
+.gallery{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:18px;
+
+    margin-top:25px;
+}
+
+.photo-box{
+    background:#edf8ff;
+
+    padding:8px;
+
+    border-radius:20px;
+
+    box-shadow:
+        0 8px 25px rgba(40,100,140,.15);
+
+    overflow:hidden;
+}
+
+.photo-box img{
+    display:block;
+
+    width:100%;
+    height:270px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    transition:.4s;
+}
+
+.photo-box img:hover{
+    transform:scale(1.07);
+}
+
+/* KARTALAR */
+
+.cards{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+
+    margin-top:25px;
+}
+
+.card{
+    background:#edf8ff;
+
+    border:2px solid #c8e4f7;
+
+    padding:25px;
+
+    border-radius:20px;
+}
+
+.card-icon{
+    font-size:45px;
+}
+
+/* SAVOL */
+
+.answer{
+    display:block;
+
+    width:100%;
+
+    background:#edf8ff;
+
+    color:#28618c;
+
+    border:2px solid #c6e3f5;
+}
+
+#result{
+    min-height:30px;
+
+    color:#2473aa;
+
+    font-weight:bold;
+}
+
+/* LETTER */
+
+.letter{
+    text-align:left;
+
+    background:#fffbea;
+}
+
+.signature{
+    text-align:right;
+
+    color:#2874a8;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    margin-top:25px;
+}
+
+/* TELEFON */
+
+@media(max-width:700px){
+
+    h1{
+        font-size:30px;
+    }
+
+    .box{
+        padding:22px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .photo-box img{
+        height:190px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .main-photo{
+        height:350px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- MUSIQA TUGMASI -->
+
+<div class="music">
+
+    <button
+        id="musicButton"
+        onclick="toggleMusic()"
+    >
+        ▶ 🎵
+    </button>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 1-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page1"
+>
+
+<div class="box">
+
+    <div class="emoji">
+        🧑‍🤝‍🧑💙
+    </div>
+
+    <h1>
+        Bizning Do'stligimiz
+    </h1>
+
+    <p>
+        Bu sayt chiroyli do'stlik,
+        yaxshi xotiralar va
+        samimiy tilaklar uchun. 💙
+    </p>
+
+    <button onclick="nextPage(2)">
+        Boshlash 🤝
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 2-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page2"
+    style="display:none"
+>
+
+<div class="box">
+
+    <h1>
+        Chiroyli xotira 📸
+    </h1>
+
+    <!-- RASM SHU YERDA -->
+
+    <img
+        src="./qiz.jpg"
+        class="main-photo"
+        alt="Do'stimning rasmi"
+    >
+
+    <p>
+        Bu bizning saytimizdagi
+        chiroyli xotiralardan biri. 💙
+    </p>
+
+    <button onclick="nextPage(3)">
+        Rasmlarni ko'rish →
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 3-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page3"
+    style="display:none"
+>
+
+<div class="box">
+
+    <h1>
+        📸 Bizning Galereya
+    </h1>
+
+    <p>
+        Bir nechta chiroyli
+        ko'rinishlar.
+    </p>
+
+    <div class="gallery">
+
+        <!-- 1-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 1"
+            >
+
+        </div>
+
+
+        <!-- 2-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 2"
+            >
+
+        </div>
+
+
+        <!-- 3-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 3"
+            >
+
+        </div>
+
+
+        <!-- 4-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 4"
+            >
+
+        </div>
+
+
+        <!-- 5-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 5"
+            >
+
+        </div>
+
+
+        <!-- 6-RASM -->
+
+        <div class="photo-box">
+
+            <img
+                src="./qiz.jpg"
+                alt="Do'stimning rasmi 6"
+            >
+
+        </div>
+
+    </div>
+
+    <button onclick="nextPage(4)">
+        Keyingi →
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 4-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page4"
+    style="display:none"
+>
+
+<div class="box">
+
+    <div class="emoji">
+        😊🤝
+    </div>
+
+    <h1>
+        Do'stlik savoli
+    </h1>
+
+    <p>
+        Yaxshi do'st qanday bo'lishi kerak?
+    </p>
+
+    <button
+        class="answer"
+        onclick="correct()"
+    >
+        Ishonchli va yordam beradigan 🤝
+    </button>
+
+    <button
+        class="answer"
+        onclick="wrong()"
+    >
+        Faqat o'zini o'ylaydigan 😅
+    </button>
+
+    <button
+        class="answer"
+        onclick="wrong()"
+    >
+        Hech kim bilan gaplashmaydigan 😐
+    </button>
+
+    <div id="result"></div>
+
+    <button onclick="nextPage(5)">
+        Keyingi →
+    </button>
+
+</div>
+
+</div>
+
+
+<div
+    class="page"
+    id="page5"
+    style="display:none"
+>
+
+<div class="box">
+
+    <h1>
+        Do'stlikning 3 ta siri 💙
+    </h1>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">
+                🤝
+            </div>
+
+            <h2>
+                Ishonch
+            </h2>
+
+            <p>
+                Bir-biringizga ishonish.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                😂
+            </div>
+
+            <h2>
+                Kulgi
+            </h2>
+
+            <p>
+                Birga yaxshi
+                vaqt o'tkazish.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                💙
+            </div>
+
+            <h2>
+                Yordam
+            </h2>
+
+            <p>
+                Kerak paytda
+                yonida bo'lish.
+            </p>
+
+        </div>
+
+    </div>
+
+    <button onclick="nextPage(6)">
+        Keyingi →
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 6-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page6"
+    style="display:none"
+>
+
+<div class="box">
+
+    <div class="emoji">
+        🌟💙🌟
+    </div>
+
+    <h1>
+        Do'stlik 100%
+    </h1>
+
+    <p>
+        Ishonch ⭐⭐⭐⭐⭐
+    </p>
+
+    <p>
+        Yordam ⭐⭐⭐⭐⭐
+    </p>
+
+    <p>
+        Kulgi ⭐⭐⭐⭐⭐
+    </p>
+
+    <p>
+        Sadoqat ⭐⭐⭐⭐⭐
+    </p>
+
+    <h2>
+        Natija: 100% 🤝
+    </h2>
+
+    <button onclick="nextPage(7)">
+        Keyingi →
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 7-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page7"
+    style="display:none"
+>
+
+<div class="box letter">
+
+    <h1>
+        💌 Do'stimga maktub
+    </h1>
+
+    <p>
+        Haqiqiy do'st hayotdagi
+        eng qimmatli insonlardan biridir.
+    </p>
+
+    <p>
+        Birga kulgan kunlarimiz,
+        suhbatlarimiz va yaxshi
+        xotiralarimiz doimo esda qoladi.
+    </p>
+
+    <p>
+        Do'stligimiz doimo
+        mustahkam bo'lib qolsin. 💙
+    </p>
+
+    <div class="signature">
+        Eng yaxshi tilaklar bilan 💙
+    </div>
+
+    <button onclick="nextPage(8)">
+        Keyingi →
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- 8-SAHIFA -->
+<!-- ======================= -->
+
+<div
+    class="page"
+    id="page8"
+    style="display:none"
+>
+
+<div class="box">
+
+    <div class="emoji">
+        🧑‍🤝‍🧑💙✨
+    </div>
+
+    <h1>
+        Do'stligimiz abadiy bo'lsin!
+    </h1>
+
+    <p>
+        Yaxshi do'st — katta boylik. 💙
+    </p>
+
+    <p>
+        Sayt tugadi,
+        lekin yaxshi xotiralar
+        davom etadi! 😊
+    </p>
+
+    <button onclick="nextPage(1)">
+        ↻ Boshidan
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* SAHIFALAR */
+
+function nextPage(number){
+
+    for(let i = 1; i <= 8; i++){
+
+        document.getElementById(
+            "page" + i
+        ).style.display = "none";
+
+    }
+
+    document.getElementById(
+        "page" + number
+    ).style.display = "flex";
+}
+
+
+/* SAVOL */
+
+function correct(){
+
+    document.getElementById(
+        "result"
+    ).innerHTML =
+    "✅ To'g'ri! Haqiqiy do'st shunday bo'ladi! 💙";
+
+}
+
+function wrong(){
+
+    document.getElementById(
+        "result"
+    ).innerHTML =
+    "😊 Yana bir marta o'ylab ko'ring!";
+
+}
+
+
+/* MUSIQA */
+
+let audioContext = null;
+
+let playing = false;
+
+let timer = null;
+
+let note = 0;
+
+const melody = [
+
+    261.63,
+    329.63,
+    392,
+    329.63,
+
+    293.66,
+    349.23,
+    440,
+    392,
+
+    261.63,
+    329.63,
+    392,
+    523.25,
+
+    440,
+    392,
+    329.63,
+    261.63
+
+];
+
+
+function playNote(frequency){
+
+    let oscillator =
+        audioContext.createOscillator();
+
+    let gain =
+        audioContext.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value =
+        frequency;
+
+    gain.gain.setValueAtTime(
+        0.001,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.12,
+        audioContext.currentTime + 0.03
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.4
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+        audioContext.currentTime + 0.45
+    );
+
+}
+
+
+function playMusic(){
+
+    if(!playing){
+        return;
+    }
+
+    playNote(
+        melody[note]
+    );
+
+    note++;
+
+    if(note >= melody.length){
+        note = 0;
+    }
+
+    timer = setTimeout(
+        playMusic,
+        430
+    );
+
+}
+
+
+function toggleMusic(){
+
+    if(!audioContext){
+
+        audioContext =
+        new(
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+    }
+
+    if(
+        audioContext.state ===
+        "suspended"
+    ){
+
+        audioContext.resume();
+
+    }
+
+    playing = !playing;
+
+    document.getElementById(
+        "musicButton"
+    ).innerHTML =
+        playing
+        ? "⏸ 🎵"
+        : "▶ 🎵";
+
+    if(playing){
+
+        playMusic();
+
+    }else{
+
+        clearTimeout(timer);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
